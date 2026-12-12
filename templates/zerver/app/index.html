@@ -6,6 +6,11 @@
 {% set PAGE_TITLE = _("Public view of {org_name} | Zulip team chat").format(org_name=realm_name) %}
 {% set PAGE_DESCRIPTION = _("Browse the publicly accessible channels in {org_name} without logging in.").format(org_name=realm_name)  %}
 
+{% block favicon %}
+<link id="favicon" rel="icon" href="{{ static('images/nodle-favicon.svg') }}" />
+<link rel="alternate icon" href="{{ static('images/nodle-favicon.png') }}" />
+{% endblock %}
+
 {% block meta_viewport %}
 <!--
 From version 132, Firefox now defaults to not resize the viewport
@@ -24,7 +29,7 @@ https://bugzilla.mozilla.org/show_bug.cgi?id=1943053 -->
 {% if s3_avatar_public_url_prefix %}<link rel="dns-prefetch" href="{{ s3_avatar_public_url_prefix }}" />
 {% endif -%}
 <meta name="mobile-web-app-capable" content="yes" />
-<link href="{{ static('images/logo/apple-touch-icon-precomposed.png') }}" rel="apple-touch-icon-precomposed" />
+<link href="{{ static('images/logo/nodle-touch.png') }}" rel="apple-touch-icon-precomposed" />
 <style>
     #app-loading {
     font-size: 16px;

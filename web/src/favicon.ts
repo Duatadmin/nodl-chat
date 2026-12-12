@@ -1,6 +1,6 @@
 import $ from "jquery";
 
-import static_favicon_image from "../../static/images/favicon.svg";
+import static_favicon_image from "../../static/images/nodle-favicon.svg";
 import render_favicon_svg from "../templates/favicon.svg.hbs";
 
 import * as blueslip from "./blueslip.ts";
