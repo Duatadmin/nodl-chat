@@ -338,6 +338,31 @@ def _build_dm_recipient_query(user: UserProfile, user_ids: list[int]):
         return None
 
 
+@require_jwt_auth
+@rate_limit(key_prefix="messages_read", limit=MESSAGES_READ_LIMIT)
+def search_messages(request: HttpRequest) -> HttpResponse:
+    """Use native Zulip search, including its history and visibility rules."""
+    from zerver.lib.request import RequestNotes
+    from zerver.views.message_fetch import get_messages_backend
+
+    if request.method != "GET":
+        return JsonResponse({"result": "error", "msg": "GET required"}, status=405)
+    if not request.GET.get("narrow"):
+        return JsonResponse({"result": "error", "msg": "Search filters required"}, status=400)
+
+    # The web app uses one host across workspaces. The native realm resolver
+    # reads request.user, while JWT middleware authenticates user_profile.
+    user: UserProfile = request.user_profile  # type: ignore[attr-defined]
+    request.user = user
+    notes = RequestNotes.get_notes(request)
+    if notes.log_data is None:
+        notes.log_data = {}
+    try:
+        return get_messages_backend(request, user)
+    except JsonableError as error:
+        return json_response_from_error(error)
+
+
 @csrf_exempt
 def messages_dispatch(request: HttpRequest) -> HttpResponse:
     """Dispatch /api/v1/messages by HTTP method: GET → list, POST → send."""

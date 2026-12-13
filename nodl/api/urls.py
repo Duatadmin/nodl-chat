@@ -26,6 +26,7 @@ from nodl.api.views.messages import (
     message_detail_dispatch,
     messages_dispatch,
     mute_dm_user,
+    search_messages,
     send_message,
     unmute_dm_user,
     update_flags,
@@ -151,6 +152,7 @@ urlpatterns = [
     path("api/v1/messages/flags", update_flags, name="nodl_update_flags"),
     # Message REST API endpoints - authenticated via JWT
     path("api/v1/messages", messages_dispatch, name="nodl_messages"),
+    path("api/v1/messages/search", search_messages, name="nodl_search_messages"),
     path("api/v1/messages/send", send_message, name="nodl_send_message"),
     # GET/PATCH/DELETE on the canonical Zulip URL (this pattern shadows
     # Zulip's rest_path, so all three verbs must be served here — the Flutter

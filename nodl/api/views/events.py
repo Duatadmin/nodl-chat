@@ -320,9 +320,11 @@ def update_presence(request: HttpRequest) -> HttpResponse:
     body = _get_json_body(request)
     if body:
         request.POST = request.POST.copy()
-        for key in ("status", "new_user_input"):
+        for key in ("status", "new_user_input", "ping_only", "slim_presence"):
             if key in body and key not in request.POST:
-                request.POST[key] = str(body[key])
+                value = body[key]
+                # Zulip's typed endpoint expects JSON booleans (true/false).
+                request.POST[key] = json.dumps(value) if isinstance(value, bool) else str(value)
 
     from zerver.views.presence import update_active_status_backend
 
