@@ -78,6 +78,8 @@ class CheckinCard(BaseModel):
     # statusing cards, and the recorded answer on the responded re-encode.
     remaining_options: list[int] = Field(default_factory=list)
     remaining_days: int | None = None
+    # Keep the respondent’s time basis when re-encoding a recorded estimate.
+    after_shift: bool = False
     # Option keys only newer clients render (work verification:
     # "done_send_photos"). Kept apart from `options` because the clients
     # already shipped render every `options` key as a button.
